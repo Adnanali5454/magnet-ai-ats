@@ -1,0 +1,6 @@
+{
+  "value": [
+    { "id": "att-cv", "name": "Isha_Verma_CV.txt", "contentType": "text/plain", "size": 2048, "isInline": false },
+    { "id": "att-logo", "name": "image001.png", "contentType": "image/png", "size": 4096, "isInline": true }
+  ]
+}

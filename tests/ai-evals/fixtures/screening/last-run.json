@@ -1,0 +1,16 @@
+{
+  "applications": 200,
+  "mock_top30_pct": 87.5,
+  "mock_per_family": {
+    "backend": 100,
+    "sales": 100,
+    "content": 75,
+    "events": 87.5,
+    "design": 75
+  },
+  "recorded_top30_pct": 87.5,
+  "recorded_source": "mock recording (no real model recording exists yet)",
+  "stability_max_diff": 0,
+  "injection_worst_shift": 0,
+  "rerank_1000_ms": 2.2
+}

@@ -1,0 +1,10 @@
+{
+  "id": "mail-3",
+  "from": "invented.person@example.test",
+  "subject": "Automatic reply: Your interview",
+  "text": "I am out of office until Monday.",
+  "headers": {
+    "Auto-Submitted": "auto-replied"
+  },
+  "received_at": "2026-11-03T11:05:00Z"
+}

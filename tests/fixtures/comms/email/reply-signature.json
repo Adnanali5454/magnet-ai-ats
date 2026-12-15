@@ -1,0 +1,7 @@
+{
+  "id": "mail-2",
+  "from": "invented.person@example.test",
+  "subject": "Re: Offer call",
+  "text": "Sounds good.\n-- \nInvented Person\nMobile 9700000000",
+  "received_at": "2026-11-03T11:00:00Z"
+}

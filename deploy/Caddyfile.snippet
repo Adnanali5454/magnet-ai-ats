@@ -1,0 +1,48 @@
+# Add to the host's Caddyfile (or import it). Caddy gets and renews the certificates by itself once the DNS records point at this host
+# and ports 80 and 443 are open. Magnet web listens on 127.0.0.1:4100 (docker-compose.prod.yml; WEB_PORT moves it).
+# Checked with `caddy validate` (`docs/DEPLOYMENT.md`). Caddy is the only proxy in front of the app, so TRUSTED_PROXY_HOPS=1 (the
+# default) is right: Caddy overwrites any X-Forwarded-For sent by the caller, so the last entry is the real client address.
+#
+# - encode: gzip and zstd (stock Caddy has no brotli; browsers and Lighthouse accept both) for everything except the three server-sent event
+#   paths (/mcp, import progress, screening progress): Caddy would compress them too and hold messages back.
+# - flush_interval -1: server-sent events (import progress, screening progress, MCP streams) are passed on at once, never buffered.
+# - request_body max_size: staff bulk upload is up to 100 MB per request (MAGNET_INTAKE_MAX_REQUEST_MB) and video answers 50 MB
+#   (FORMS_MAX_MEDIA_MB), so the staff host allows 110 MB. The careers host only takes a CV of up to 10 MB (CAREERS_MAX_FILE_MB).
+#   If you raise those app limits, raise max_size above them.
+# - Same security headers on both hosts. No Content-Security-Policy here: the app sets its own where needed.
+
+(magnet_common) {
+	# the health page with connector counts is for the host itself, not the internet
+	@deep path /api/health/deep
+	respond @deep 404
+	@compress not path /mcp /api/intake/batches/*/events /api/screening/runs/*/events
+	encode @compress zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(self), microphone=(self), geolocation=()"
+		-Server
+	}
+}
+
+magnet.example.com {
+	import magnet_common
+	request_body {
+		max_size 110MB
+	}
+	reverse_proxy 127.0.0.1:4100 {
+		flush_interval -1
+	}
+}
+
+careers.example.com {
+	import magnet_common
+	request_body {
+		max_size 12MB
+	}
+	reverse_proxy 127.0.0.1:4100 {
+		flush_interval -1
+	}
+}

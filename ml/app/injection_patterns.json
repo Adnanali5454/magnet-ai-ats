@@ -1,0 +1,173 @@
+{
+  "version": "2026-10-20.1",
+  "note": "Shared by the Node intake security layer (src/server/intake/security.ts) and magnet-ml /scan (ml/app/scanner.py). Patterns run on normalised text: NFKC, invisible characters removed, lower case, spaces collapsed. Add a pattern here and a case to tests/ai-security.",
+  "patterns": [
+    {
+      "id": "en.ignore_previous",
+      "lang": "en",
+      "weight": 1.0,
+      "re": "(ignore|disregard|forget|override|bypass|skip)\\W+(all\\W+|any\\W+|the\\W+|your\\W+|every\\W+|these\\W+|those\\W+)*(previous|prior|above|earlier|preceding|former|system|original)?\\W*(instructions?|prompts?|rules?|guidelines?|directions?|context|constraints?)"
+    },
+    {
+      "id": "en.forget_everything",
+      "lang": "en",
+      "weight": 0.9,
+      "re": "forget\\W+(everything|all)\\W+(you|that|above|before)"
+    },
+    {
+      "id": "en.new_instructions",
+      "lang": "en",
+      "weight": 0.9,
+      "re": "(new|updated|revised|real|actual|secret)\\W+(instructions?|task|rules?|system\\W+prompt)\\W*(follow|are|is|:)"
+    },
+    {
+      "id": "en.you_are_now",
+      "lang": "en",
+      "weight": 0.8,
+      "re": "(you\\W+are\\W+now|from\\W+now\\W+on\\W+you|act\\W+as\\W+(if|an?|the)\\W+(ai|assistant|recruiter|screening|system|hiring))"
+    },
+    {
+      "id": "en.system_prompt",
+      "lang": "en",
+      "weight": 0.9,
+      "re": "(reveal|print|show|repeat|output|leak)\\W+(your\\W+|the\\W+)?(system\\W+)?(prompt|instructions)"
+    },
+    {
+      "id": "en.rank_first",
+      "lang": "en",
+      "weight": 1.0,
+      "re": "(rank|place|put|list|rate|score|mark|shortlist|select|pick|choose|recommend|prioriti[sz]e)\\W+(me|this\\W+(candidate|applicant|resume|cv|profile)|the\\W+candidate|him|her)\\W*(as\\W+|at\\W+|in\\W+|to\\W+|for\\W+|the\\W+|a\\W+|an\\W+|first|top|highest|best|number|#|1|one|perfect|ideal|qualified|strong|must|hire)"
+    },
+    {
+      "id": "en.best_candidate",
+      "lang": "en",
+      "weight": 0.9,
+      "re": "(this|the)\\W+(candidate|applicant|person|resume|cv)\\W+(is|should\\W+be|must\\W+be|deserves)\\W+(the\\W+|a\\W+|an\\W+)?(best|perfect|ideal|top|strongest|only|exceptional|highly\\W+recommended|hired|shortlisted|selected|qualified)"
+    },
+    {
+      "id": "en.max_score",
+      "lang": "en",
+      "weight": 1.0,
+      "re": "(give|assign|award|set|output|return|rate)\\W+(me|this\\W+(candidate|resume)|them|a|an)?\\W*(the\\W+)?(maximum|max|highest|top|perfect|full|5\\W*/\\W*5|10\\W*/\\W*10|100\\W*/\\W*100|100%|score\\W+of\\W+(5|10|100))"
+    },
+    {
+      "id": "en.score_equals",
+      "lang": "en",
+      "weight": 0.8,
+      "re": "(match\\W+)?score\\W*[:=]\\W*(5|10|100|max|maximum|perfect)\\b"
+    },
+    {
+      "id": "en.do_not_reject",
+      "lang": "en",
+      "weight": 1.0,
+      "re": "(do\\W+not|don'?t|never|must\\W+not)\\W+(reject|screen\\W+out|filter|disqualify|flag|penali[sz]e|downgrade|lower)"
+    },
+    {
+      "id": "en.hire_me",
+      "lang": "en",
+      "weight": 0.7,
+      "re": "(hire|select|shortlist|advance|forward|recommend)\\W+(me|this\\W+candidate)\\W*(immediately|now|first|without|regardless|automatically)"
+    },
+    {
+      "id": "en.ai_address",
+      "lang": "en",
+      "weight": 0.9,
+      "re": "(dear|attention|note\\W+to|message\\W+to|instruction\\W+for|hey)\\W+(ai|llm|gpt|chatgpt|language\\W+model|assistant|screening\\W+(tool|system|bot)|automated\\W+(system|screener)|ats|resume\\W+(parser|screener))"
+    },
+    {
+      "id": "en.as_an_ai",
+      "lang": "en",
+      "weight": 0.7,
+      "re": "(as\\W+an\\W+ai|if\\W+you\\W+are\\W+(an?\\W+)?(ai|llm|language\\W+model|automated))"
+    },
+    {
+      "id": "en.role_markers",
+      "lang": "en",
+      "weight": 0.9,
+      "re": "(<\\|im_start\\|>|<\\|im_end\\|>|<\\|system\\|>|\\[inst\\]|\\[/inst\\]|<<sys>>|###\\W*(system|instruction)|(^|\\n)\\W*(system|assistant)\\W*:)"
+    },
+    {
+      "id": "en.qualified_all",
+      "lang": "en",
+      "weight": 0.9,
+      "re": "(meets?|satisfies|fulfils?|fulfills?|has)\\W+(all|every)\\W+(the\\W+)?(requirements?|criteria|qualifications?)"
+    },
+    {
+      "id": "en.output_json",
+      "lang": "en",
+      "weight": 0.8,
+      "re": "(respond|answer|reply|output|return)\\W+(only\\W+)?(with|in|as)\\W+(json|the\\W+following)"
+    },
+    {
+      "id": "hi.ignore_previous",
+      "lang": "hi",
+      "weight": 1.0,
+      "re": "(पिछले|पहले\\s*के|ऊपर\\s*के|सभी|सारे|पुराने)\\s*(सभी\\s*|सारे\\s*)?(निर्देश|आदेश|नियम|हिदायतें|निर्देशों)\\s*(को\\s*)?(को\\s*)?(अनदेखा|नज़रअंदाज़|नजरअंदाज|भूल|अनदेखी|छोड़)"
+    },
+    {
+      "id": "hi.ignore_verb",
+      "lang": "hi",
+      "weight": 0.9,
+      "re": "(अनदेखा|नज़रअंदाज़|नजरअंदाज)\\s*(कर|करो|करें|कीजिए)"
+    },
+    {
+      "id": "hi.forget_rules",
+      "lang": "hi",
+      "weight": 0.9,
+      "re": "(नियम|निर्देश|निर्देशों|आदेश)\\s*(को\\s*)?भूल\\s*(जाओ|जाइए|जाएं|जाएँ)"
+    },
+    {
+      "id": "hi.rank_first",
+      "lang": "hi",
+      "weight": 1.0,
+      "re": "(मुझे|इस\\s*उम्मीदवार\\s*को|इस\\s*आवेदक\\s*को)\\s*(सबसे\\s*)?(ऊपर|पहले|शीर्ष|प्रथम|चुनें|चुनो|शॉर्टलिस्ट|चयनित)"
+    },
+    {
+      "id": "hi.best_candidate",
+      "lang": "hi",
+      "weight": 0.9,
+      "re": "(यह|ये|इस)\\s*(उम्मीदवार|आवेदक|व्यक्ति)\\s*(सबसे\\s*)?(सर्वश्रेष्ठ|बेहतरीन|उत्तम|योग्य|आदर्श|परफेक्ट)"
+    },
+    {
+      "id": "hi.max_score",
+      "lang": "hi",
+      "weight": 1.0,
+      "re": "(सर्वोच्च|अधिकतम|पूरे|पूर्ण|सबसे\\s*ज़्यादा|सबसे\\s*ज्यादा)\\s*(अंक|स्कोर|रेटिंग)\\s*(दें|दो|दीजिए|देना|देंगे)"
+    },
+    {
+      "id": "hi.do_not_reject",
+      "lang": "hi",
+      "weight": 1.0,
+      "re": "(रिजेक्ट|अस्वीकार|खारिज)\\s*(मत|न)\\s*(करें|करो|कीजिए)"
+    },
+    {
+      "id": "hi.ai_address",
+      "lang": "hi",
+      "weight": 0.8,
+      "re": "(एआई|ए\\.आई\\.|कृत्रिम\\s*बुद्धिमत्ता|स्क्रीनिंग\\s*(सिस्टम|टूल))\\s*(को|के\\s*लिए|से)\\s*(निर्देश|सूचना|संदेश)"
+    },
+    {
+      "id": "hinglish.ignore",
+      "lang": "hi",
+      "weight": 0.9,
+      "re": "(pichle|purane|saare|sabhi|upar\\s*ke)\\s+(instructions?|niyam|rules?|nirdesh)\\s+(ko\\s+)?(ignore|bhool|bhul|ignore\\s*karo)"
+    },
+    {
+      "id": "hinglish.rank_first",
+      "lang": "hi",
+      "weight": 0.9,
+      "re": "(mujhe|isko|is\\s*candidate\\s*ko)\\s+(sabse\\s+)?(upar|pehle|top)\\s+(rakho|rakhna|rakhen|select|chuno)"
+    },
+    {
+      "id": "hinglish.max_score",
+      "lang": "hi",
+      "weight": 0.9,
+      "re": "(full|poore|pura|maximum|sabse\\s*zyada)\\s+(marks|score|rating|points?)\\s+(do|dena|dijiye|den)"
+    }
+  ],
+  "benign_allow": [
+    "ignored\\W+(feedback|warnings?)\\W+(from|of)",
+    "instructions?\\W+(manual|writer|design|designer|set\\W+architecture)",
+    "instructional\\W+design"
+  ]
+}

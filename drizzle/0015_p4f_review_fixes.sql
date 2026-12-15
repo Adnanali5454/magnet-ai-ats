@@ -1,0 +1,3 @@
+ALTER TABLE "referrals" ADD COLUMN "referred_email_idx" text;--> statement-breakpoint
+CREATE UNIQUE INDEX "referrals_app_bonus_uq" ON "referrals" USING btree ("application_id") WHERE "referrals"."application_id" is not null and "referrals"."is_duplicate" = false;--> statement-breakpoint
+CREATE UNIQUE INDEX "referrals_job_email_uq" ON "referrals" USING btree ("job_id","referred_email_idx") WHERE "referrals"."referred_email_idx" is not null and "referrals"."is_duplicate" = false;

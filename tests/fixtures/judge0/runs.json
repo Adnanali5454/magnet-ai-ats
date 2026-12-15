@@ -1,0 +1,77 @@
+{
+  "about": "Responses in the shape of the Judge0 CE batch API (POST /submissions/batch, GET /submissions/batch?tokens=). Written from the API documentation, not captured from a live server; no real service is ever called. Re-capture against your own Judge0 with the same layout if you want true recordings.",
+  "version": "1.13.1",
+  "runs": [
+    {
+      "name": "python adds two numbers (correct)",
+      "language_id": 71,
+      "source": "a, b = map(int, input().split())\nprint(a + b)\n",
+      "cases": [
+        { "stdin": "1 2", "status_id": 3, "stdout": "3\n", "time": "0.021", "memory": 3472 },
+        { "stdin": "10 20", "status_id": 3, "stdout": "30\n", "time": "0.019", "memory": 3480 },
+        { "stdin": "-5 5", "status_id": 3, "stdout": "0\n", "time": "0.02", "memory": 3476 }
+      ]
+    },
+    {
+      "name": "python subtracts instead (wrong answer)",
+      "language_id": 71,
+      "source": "a, b = map(int, input().split())\nprint(a - b)\n",
+      "cases": [
+        { "stdin": "1 2", "status_id": 3, "stdout": "-1\n", "time": "0.02", "memory": 3400 },
+        { "stdin": "10 20", "status_id": 3, "stdout": "-10\n", "time": "0.02", "memory": 3400 },
+        { "stdin": "-5 5", "status_id": 3, "stdout": "-10\n", "time": "0.02", "memory": 3400 }
+      ]
+    },
+    {
+      "name": "python syntax error (compilation error)",
+      "language_id": 71,
+      "source": "print(1 +\n",
+      "cases": [
+        {
+          "stdin": "1 2",
+          "status_id": 6,
+          "compile_output": "  File \"script.py\", line 1\n    print(1 +\n             ^\nSyntaxError: invalid syntax\n"
+        },
+        { "stdin": "10 20", "status_id": 6, "compile_output": "SyntaxError: invalid syntax\n" },
+        { "stdin": "-5 5", "status_id": 6, "compile_output": "SyntaxError: invalid syntax\n" }
+      ]
+    },
+    {
+      "name": "python raises (runtime error)",
+      "language_id": 71,
+      "source": "raise SystemExit(3)\n",
+      "cases": [
+        {
+          "stdin": "1 2",
+          "status_id": 12,
+          "stderr": "Traceback (most recent call last):\n",
+          "message": "Exited with error status 3",
+          "time": "0.02",
+          "memory": 3000
+        },
+        { "stdin": "10 20", "status_id": 12, "stderr": "boom", "time": "0.02", "memory": 3000 },
+        { "stdin": "-5 5", "status_id": 12, "stderr": "boom", "time": "0.02", "memory": 3000 }
+      ]
+    },
+    {
+      "name": "python loops forever (time limit exceeded)",
+      "language_id": 71,
+      "source": "while True:\n    pass\n",
+      "cases": [
+        { "stdin": "1 2", "status_id": 5, "time": "2.0", "memory": 3000 },
+        { "stdin": "10 20", "status_id": 5, "time": "2.0", "memory": 3000 },
+        { "stdin": "-5 5", "status_id": 5, "time": "2.0", "memory": 3000 }
+      ]
+    },
+    {
+      "name": "python passes only the examples",
+      "language_id": 71,
+      "source": "print(3)\n",
+      "cases": [
+        { "stdin": "1 2", "status_id": 3, "stdout": "3\n", "time": "0.02", "memory": 3000 },
+        { "stdin": "10 20", "status_id": 3, "stdout": "3\n", "time": "0.02", "memory": 3000 },
+        { "stdin": "-5 5", "status_id": 3, "stdout": "3\n", "time": "0.02", "memory": 3000 }
+      ]
+    }
+  ]
+}

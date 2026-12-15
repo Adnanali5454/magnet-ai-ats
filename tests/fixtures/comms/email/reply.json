@@ -1,0 +1,8 @@
+{
+  "id": "mail-1",
+  "from": "Invented Person <invented.person@example.test>",
+  "subject": "Re: Your interview",
+  "text": "Friday 3 pm works for me.\n\nThanks,\nInvented\n\nOn Tue, 3 Nov 2026 at 10:00, Rohan Recruiter <jobs@example.test> wrote:\n> Hi, can you do Thursday?\n> Regards",
+  "in_reply_to": "00000000-0000-4000-8000-000000000001",
+  "received_at": "2026-11-03T10:30:00Z"
+}

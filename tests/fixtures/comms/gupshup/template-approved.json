@@ -1,0 +1,10 @@
+{
+  "app": "MagnetDemo",
+  "timestamp": 1793000200000,
+  "version": 2,
+  "type": "template-event",
+  "payload": {
+    "id": "tpl-gs-100",
+    "status": "APPROVED"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "app": "MagnetDemo",
+  "timestamp": 1793000300000,
+  "version": 2,
+  "type": "message",
+  "payload": {
+    "id": "ABEG-voice-0001",
+    "source": "919700000002",
+    "type": "audio",
+    "payload": {
+      "url": "https://media.gupshup.io/voice/invented-0001.ogg",
+      "contentType": "audio/ogg",
+      "duration": 14
+    },
+    "sender": {
+      "phone": "919700000002",
+      "name": "Invented Person",
+      "country_code": "91",
+      "dial_code": "9700000002"
+    }
+  }
+}

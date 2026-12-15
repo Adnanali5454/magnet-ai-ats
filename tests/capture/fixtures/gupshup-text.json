@@ -1,0 +1,13 @@
+{
+  "app": "MagnetApp",
+  "timestamp": 1792468900000,
+  "version": 2,
+  "type": "message",
+  "payload": {
+    "id": "ABEGkYaYVSEEAhAL3SLAWwHKeKrt6s3FKB1d",
+    "source": "919876500012",
+    "type": "text",
+    "payload": { "text": "Hi, are you hiring?" },
+    "sender": { "phone": "919876500012", "name": "Uma", "country_code": "91", "dial_code": "9876500012" }
+  }
+}

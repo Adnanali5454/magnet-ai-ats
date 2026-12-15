@@ -1,0 +1,11 @@
+{
+  "app": "MagnetDemo",
+  "timestamp": 1793000300000,
+  "version": 2,
+  "type": "template-event",
+  "payload": {
+    "id": "tpl-gs-101",
+    "status": "REJECTED",
+    "reason": "Variable at the start of the message"
+  }
+}

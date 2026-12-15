@@ -1,0 +1,17 @@
+{
+  "app": "MagnetDemo",
+  "timestamp": 1793000003000,
+  "version": 2,
+  "type": "message-event",
+  "payload": {
+    "id": "wamid.HBgMgs-0001-aaaa",
+    "gsId": "gs-0001-aaaa",
+    "type": "failed",
+    "destination": "919700000001",
+    "payload": {
+      "ts": 1793000003,
+      "code": "470",
+      "reason": "Message failed to send because more than 24 hours have passed"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "events": [
+    {
+      "id": "e1",
+      "message_id": "gen-0001",
+      "status": "delivered",
+      "at": "2026-11-03T10:00:00Z"
+    },
+    {
+      "id": "e2",
+      "message_id": "gen-0001",
+      "status": "read",
+      "at": "2026-11-03T10:01:00Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "from": "919700000003",
+      "channel": "whatsapp",
+      "text": "Yes please",
+      "at": "2026-11-03T10:02:00Z"
+    }
+  ]
+}

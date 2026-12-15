@@ -1,0 +1,132 @@
+{
+  "scan01.jpg": {
+    "text": "Sneha Rao\nSoftware Engineer with 3 years of experience\nsneha.rao9g00000@example.test | 9000702669 | Chennai\nhttps://www.linkedin.com/in/sneha-rao-900000\nExperience\nSoftware Engineer, Harborlight Services\n11/2025 - Present\n+ Delivered 4 projects as software engineer\n¢ Worked with Excel and JavaScript\nAccount Manager, Marigold Consulting LLP\n04/2024 - 09/2025\n+ Delivered 9 projects as account manager\n¢ Worked with Customer Support and Leadership\nEducation\nB.Tech in Computer Science, Sample University (2023)\nSkills\nSEO, Excel, Customer Support, Figma, Leadership\nLanguages\nEnglish, Bengali, Hindi\nPersonal details\nNotice period: 90 days\nCurrent CTC: 15.5 LPA\nExpected CTC: 18.6 LPA",
+    "pages": 1,
+    "ocr": true,
+    "ocrConfidence": 0.926,
+    "parser": "tesseract",
+    "kind": "image",
+    "ms": 473,
+    "hidden": []
+  },
+  "scan02.heic": {
+    "text": "Aarav Kulkarni\nContent Writer with 7 years of experience\naarav.kulkarni900001@example.com | +91-9000296490 | Anmedabad\nhttps://www.linkedin.com/in/aarav-kulkarni-900001\nExperience\nVertex Meadow Events | Content Writer | Jul 2023 - Present\n* Delivered 2 projects as content writer\n* Worked with Content Writing and Excel\nPinecrest Software | Event Coordinator | Nov 2019 - Apr 2023\n* Delivered 5 projects as event coordinator\n* Worked with Content Writing and Docker\nEducation\nMBA | Demo College of Commerce | 2018\nSkills\nRecruiting, Digital Marketing, Event Management, Figma, SEO, Communication, Docker\nCertifications\n* Scrum Master Basics\nLanguages\nEnglish, Tamil\nPersonal details -\nExpected CTC: 8.7 LPA",
+    "pages": 1,
+    "ocr": true,
+    "ocrConfidence": 0.919,
+    "parser": "tesseract",
+    "kind": "image",
+    "ms": 485,
+    "hidden": []
+  },
+  "scan03.pdf": {
+    "text": "RESUME\nName: Sneha Fernandes\nEmail: sneha.fernandes900002@example.com\nMobile: +91-900047963 1\nLocation: Bengaluru, India\nLinkedIn: linkedin.com/in/sneha-fernandes-900002\nExperience\n01/2023 - Present: HR Recruiter at Ironleaf Infotech\n* Delivered 5 projects as hr recruiter\n¢ Worked with Content Writing and Recruiting\nEducation\nB.Tech in Computer Science, Placeholder University (2022)\nSkills\nDigital Marketing, Project Management, PostgreSQL, Leadership, SQL, Recruiting\nCertifications\n° Digital Marketing Specialisation\n¢ PMP Foundations (sample)\nLanguages\nEnglish, Tamil",
+    "pages": 1,
+    "ocr": true,
+    "ocrConfidence": 0.926,
+    "parser": "tesseract",
+    "kind": "pdf",
+    "ms": 722,
+    "hidden": []
+  },
+  "scan04.png": {
+    "text": "SAHIL SETHI\nBengaluru * 9000248874 * sahil.sethi900003@example.com\nEDUCATION\nBA in English, Demo College of Commerce (2026)\nSKILLS\nSQL, TypeScript, React, AWS, JavaScript, Docker, Sales, Python\nLANGUAGES\nEnglish, Gujarati, Bengali",
+    "pages": 1,
+    "ocr": true,
+    "ocrConfidence": 0.949,
+    "parser": "tesseract",
+    "kind": "image",
+    "ms": 212,
+    "hidden": []
+  },
+  "scan05.png": {
+    "text": "Tarun Sethi\nMarketing Executive with 4 years of experience\ntarun.sethi900004@example.com | +91 90008 74302 | Hyderabad\nअनुभव\nMarketing Executive, Lantern Media Pvt Ltd\n09/2024 - वर्तमान\n* Delivered 5 projects as marketing executive\n* Worked with Excel and Figma\nContent Writer, Copperfield Retail Ltd\n03/2022 - 05/2024\n* Delivered 7 projects as content writer\n* Worked with Docker and SEO\nशिक्षा\nB.Tech in Computer Science, Example Institute of Technology (2021)\nकौशल\nDocker, Communication, SEO, Digital Marketing, Excel, Recruiting, Leadership\nभाषाएँ\nअंग्रेज़ी, Tamil\nव्यक्तिगत विवरण\nNotice period: 15 days",
+    "pages": 1,
+    "ocr": true,
+    "ocrConfidence": 0.921,
+    "parser": "tesseract",
+    "kind": "image",
+    "ms": 547,
+    "hidden": []
+  },
+  "scan06.png": {
+    "text": "Bhavna Nambiar\nFrontend Developer with 3 years of experience\nbhavna.nambiarg00005@example.com | +91 90003 40262 | Kolkata\nhttps: //www.linkedin.com/in/bhavna-nambiar-900005\nअनुभव\nFrontend Developer, Pinecrest Software\nJuly 2023 - September 2026\n+ Delivered 2 projects as frontend developer\n¢ Worked with Digital Marketing and PostgreSQL\nशिक्षा\nMCA, Example Institute of Technology (2022)\nकौशल\nContent Writing, AWS, React, Leadership, SEO, Project Management\nभाषाएँ\nasi, Bengali, Gujarati\nव्यक्तिगत विवरण\nNotice period: 90 days\nCurrent CTC: 22.7 LPA",
+    "pages": 1,
+    "ocr": true,
+    "ocrConfidence": 0.905,
+    "parser": "tesseract",
+    "kind": "image",
+    "ms": 502,
+    "hidden": []
+  },
+  "scan07.png": {
+    "text": "Nikhil Khanna\nAccount Manager with 4 years of experience\nnikhil.khanna900006@example.test | +91-9000488358 | Chennai\nExperience\nAccount Manager @ Pinecrest Software — Nov'25 to Sep'26\n+ Delivered 5 projects as account manager\n* Worked with Digital Marketing and Communication\nAccount Manager @ Sundial Studios — Jul'23 to Jul'25\n+ Delivered 9 projects as account manager\n* Worked with Communication and SQL\nData Analyst @ Vertex Meadow Events — Jun'22 to May'23\n* Delivered 5 projects as data analyst\n* Worked with JavaScript and Python\nEducation 7 7\nB.Com, Demo College of Commerce (2021)\nSkills\nSales, JavaScript, React, AWS, TypeScript, Figma, Docker, Content Writing\nLanguages\nEnglish, Tamil\nPersonal details _\nExpected CTC: 14 LPA",
+    "pages": 1,
+    "ocr": true,
+    "ocrConfidence": 0.908,
+    "parser": "tesseract",
+    "kind": "image",
+    "ms": 571,
+    "hidden": []
+  },
+  "scan08.png": {
+    "text": "Rohit Wagh\nContent Writer with 8 years of experience\nCurriculum Vitae - Page 1 of 2\nrohit.waghg00007@example.test | +91-9000309769 | Noida\nhttps://www.linkedin.com/in/rohit-wagh-900007\nExperience\nContent Writer, Pinecrest Software\nConfidential | Updated Oct 2026 | Page 2 of 2\nJanuary 2023 - Present\n+ Delivered 3 projects as content writer\n+ Worked with Communication and Digital Marketing\nProduct Designer, Alder Grove Agency\nFebruary 2019 - November 2022\n+ Delivered 3 projects as product designer\n* Worked with Content Writing and Power BI\nEducation\nMCA, Example Institute of Technology (2018)\nSkills\nProject Management, Docker, Leadership, Recruiting, Sales, Communication, PostgreSQL, Python\nCertifications\n« Advanced Excel Course\nLanguages\nEnglish, Marathi, Bengali\nPersonal details\nNotice period: 30 days\nCurrent CTC: 14.7 LPA",
+    "pages": 1,
+    "ocr": true,
+    "ocrConfidence": 0.93,
+    "parser": "tesseract",
+    "kind": "image",
+    "ms": 547,
+    "hidden": []
+  },
+  "scan09.png": {
+    "text": "Vidya Gill\nAccount Manager with 7 years of experience\nvidya.gil1900008@example.test | +91 90004-54924 | Pune\nExperience\nAccount Manager, Alder Grove Agency. ~~ Manager, Alder Grove Agency\nDecember 2022 - September 2026\n* Delivered 3 projects as account manager\n* Worked with Content Writing and Customer Support\nSenior Software Engineer, Zenith Brook Technologies\nMarch 2020 - October 2022\n* Delivered 4 projects as senior software engineer\n* Worked with Sales and Communication\nEducation\nB.Sc in Mathematics, Imaginary College of Arts (2019) in Mathematics, Imaginary College of Arts (2019)\nSkills\nRecruiting, Project Management, Communication, Content Writing) Decker Gin 7 Project Management, Communication, Content Writing, Docker, Customer\nSupport, Sales\nLanguages\nEnglish, Bengali Bengali\nPersonal details\nNotice period: 60 days ~~~ period: 60 days\nCurrent CTC: 21.9 LPA",
+    "pages": 1,
+    "ocr": true,
+    "ocrConfidence": 0.897,
+    "parser": "tesseract",
+    "kind": "image",
+    "ms": 878,
+    "hidden": []
+  },
+  "scan10.png": {
+    "text": "Varun Fernandes\nProject Coordinator with 4 years of experience\nvarun.fernandes900009@example.com | 09000673518 | Delhi\nExperience\nBluepeak Events | Project Coordinator | December 2022 - Present\n+ Delivered 2 projects as project coordinator\n¢ Worked with Sales and SEO\nEducation\nB.Tech in Computer Science | Demo College of Commerce | 2021\nSkills\nSQL, PostgreSQL, Figma, Project Management, Sales, Docker, Recruiting, Event Management\nLanguages\nEnglish, Marathi\nPersonal details\nNotice period: 90 days\nCurrent CTC: 15.8 LPA",
+    "pages": 1,
+    "ocr": true,
+    "ocrConfidence": 0.94,
+    "parser": "tesseract",
+    "kind": "image",
+    "ms": 349,
+    "hidden": []
+  },
+  "scan11.png": {
+    "text": "Eshan Lamba\nRecent graduate looking for a first role\neshan.lamba900010@example.com | 9000503086 | Indore\nEducation\nMBA, Sample University (2026)\nSkills\nExcel, Python, React, Docker, Communication, AWS, Leadership, Project Management\nLanguages\nEnglish, Tamil, Gujarati",
+    "pages": 1,
+    "ocr": true,
+    "ocrConfidence": 0.955,
+    "parser": "tesseract",
+    "kind": "image",
+    "ms": 203,
+    "hidden": []
+  },
+  "scan12.png": {
+    "text": "RESUME\nName: Nandini Dutta\nEmail: nandini.dutta900011@example.com\nMobile: +91 90005-70491\nLocation: Bengaluru, India\nLinkedIn: linkedin.com/in/nandini-dutta-900011\nExperience\nOctober 2024 - September 2026: Account Manager at Quartzline Technologies\n* Delivered 3 projects as account manager\n* Worked with Power BI and Figma\nNovember 2020 - September 2024: Senior Software Engineer at Cobaltway Systems\n* Delivered 4 projects as senior software engineer\n* Worked with PostgreSQL and Content Writing\nNovember 2016 - August 2020: Sales Manager at Bluepeak Events\n* Delivered 9 projects as sales manager\n* Worked with React and Sales\nEducation\nMBA, Placeholder University (2015)\nSkills\nEvent Management, Leadership, Project Management, PostgreSQL, Content Writing, SEO\nCertifications\n* Advanced Excel Course\nLanguages\nEnglish, Gujarati, Tamil\nPersonal details\nNotice period: 90 days\nExpected CTC: 24.7 LPA",
+    "pages": 1,
+    "ocr": true,
+    "ocrConfidence": 0.931,
+    "parser": "tesseract",
+    "kind": "image",
+    "ms": 571,
+    "hidden": []
+  },
+  "legacy.doc": {
+    "text": "Ananya Nambiar\nFinance Analyst with 2 years of experience\nananya.nambiar901001@example.test | +91-9000235007 | Lucknow\n\nExperience\nFinance Analyst, Mosaic Trail Pvt Ltd\nOct 2024 - Present\n• Delivered 9 projects as finance analyst\n• Worked with Customer Support and PostgreSQL\n\nEducation\nMCA, Demo College of Commerce (2023)\n\nSkills\nSQL, AWS, Digital Marketing, Leadership, Event Management\n\nCertifications\n• Digital Marketing Specialisation\n\nLanguages\nEnglish, Hindi\n\nPersonal details\nNotice period: 15 days",
+    "pages": 1,
+    "ocr": false,
+    "ocrConfidence": null,
+    "parser": "libreoffice",
+    "kind": "doc",
+    "ms": 301,
+    "hidden": []
+  }
+}

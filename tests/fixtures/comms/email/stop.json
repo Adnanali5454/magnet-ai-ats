@@ -1,0 +1,7 @@
+{
+  "id": "mail-5",
+  "from": "invented.person@example.test",
+  "subject": "Re: Newsletter",
+  "text": "Unsubscribe",
+  "received_at": "2026-11-03T12:00:00Z"
+}

@@ -1,0 +1,4 @@
+# Pin exact versions after the first trial against a LiveKit project (see README.md). Ranges are a starting point only.
+livekit-agents>=1.0,<2
+livekit-plugins-openai>=1.0,<2
+livekit-plugins-silero>=1.0,<2

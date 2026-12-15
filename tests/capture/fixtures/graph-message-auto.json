@@ -1,0 +1,13 @@
+{
+  "id": "AAMk-auto-1",
+  "internetMessageId": "<auto-1@mail.example.test>",
+  "conversationId": "conv-auto-1",
+  "receivedDateTime": "2026-10-20T04:01:00Z",
+  "subject": "Automatic reply: Application for Backend Engineer",
+  "from": { "emailAddress": { "name": "Other Person", "address": "other.person@example.test" } },
+  "toRecipients": [{ "emailAddress": { "address": "jobs@careers.example.test" } }],
+  "ccRecipients": [],
+  "body": { "contentType": "text", "content": "I am out of the office until Monday." },
+  "hasAttachments": false,
+  "internetMessageHeaders": [{ "name": "Auto-Submitted", "value": "auto-replied" }]
+}

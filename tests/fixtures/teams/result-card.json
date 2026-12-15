@@ -1,0 +1,34 @@
+{
+  "type": "message",
+  "attachments": [
+    {
+      "contentType": "application/vnd.microsoft.card.adaptive",
+      "contentUrl": null,
+      "content": {
+        "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+        "type": "AdaptiveCard",
+        "version": "1.4",
+        "body": [
+          {
+            "type": "TextBlock",
+            "weight": "Bolder",
+            "wrap": true,
+            "text": "Offer OFR-0007"
+          },
+          {
+            "type": "TextBlock",
+            "wrap": true,
+            "text": "Approved. A recruiter can now send it to the candidate."
+          }
+        ],
+        "actions": [
+          {
+            "type": "Action.OpenUrl",
+            "title": "Open the offer",
+            "url": "https://magnet.example.test/offers/OFFER_ID"
+          }
+        ]
+      }
+    }
+  ]
+}

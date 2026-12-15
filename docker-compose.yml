@@ -1,0 +1,25 @@
+# Local development database for Magnet. Host port 5433 (5432 and 6379 are used by other tools on the dev Mac).
+#   docker compose up -d      start Postgres 16 with pgvector
+#   docker compose down       stop (the named volume keeps the data); add -v to wipe it
+# The app itself runs on the host with `npm run dev` (port 4100). A production compose file comes with the deploy work.
+name: magnet
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: magnet_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: magnet
+      POSTGRES_PASSWORD: magnet
+      POSTGRES_DB: magnet
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - magnet_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U magnet -d magnet"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  magnet_pgdata:

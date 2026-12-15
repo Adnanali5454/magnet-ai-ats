@@ -1,0 +1,28 @@
+RESUME
+Name: Tarun Iyer
+Email: tarun.iyer300012@example.com
+Mobile: +91-9000612432
+Location: Delhi, India
+LinkedIn: linkedin.com/in/tarun-iyer-300012
+
+Experience
+05/2023 - 09/2026: Operations Associate at Cobaltway Systems
+• Delivered 4 projects as operations associate
+• Worked with Power BI and TypeScript
+
+Education
+B.Des, Demo College of Commerce (2022)
+
+Skills
+Docker, Power BI, Customer Support, Recruiting, TypeScript
+
+Certifications
+• PMP Foundations (sample)
+• Scrum Master Basics
+
+Languages
+English, Bengali
+
+Personal details
+Notice period: 90 days
+Current CTC: 22.4 LPA

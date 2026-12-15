@@ -1,0 +1,10 @@
+{
+  "id": "mail-4",
+  "from": "MAILER-DAEMON@example.test",
+  "subject": "Undeliverable: Your interview",
+  "text": "Your message could not be delivered.",
+  "headers": {
+    "X-Magnet-Ref": "__REF__"
+  },
+  "received_at": "2026-11-03T11:10:00Z"
+}

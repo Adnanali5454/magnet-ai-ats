@@ -1,0 +1,8 @@
+{
+  "applications": 1000,
+  "workers": 8,
+  "provider": "mock",
+  "seconds": 6.611,
+  "per_second": 151.3,
+  "shortlist_payload_ms": 55
+}

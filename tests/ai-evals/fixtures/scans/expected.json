@@ -1,0 +1,210 @@
+{
+  "scan01": {
+    "layout": "classic",
+    "fullName": "Sneha Rao",
+    "email": "sneha.rao900000@example.test",
+    "phone": "+919000702669",
+    "experience": [
+      {
+        "company": "Harborlight Services",
+        "title": "Software Engineer",
+        "start": "2025-11",
+        "end": null
+      },
+      {
+        "company": "Marigold Consulting LLP",
+        "title": "Account Manager",
+        "start": "2024-04",
+        "end": "2025-09"
+      }
+    ]
+  },
+  "scan02": {
+    "layout": "pipe",
+    "fullName": "Aarav Kulkarni",
+    "email": "aarav.kulkarni900001@example.com",
+    "phone": "+919000296490",
+    "experience": [
+      {
+        "company": "Vertex Meadow Events",
+        "title": "Content Writer",
+        "start": "2023-07",
+        "end": null
+      },
+      {
+        "company": "Pinecrest Software",
+        "title": "Event Coordinator",
+        "start": "2019-11",
+        "end": "2023-04"
+      }
+    ]
+  },
+  "scan03": {
+    "layout": "labelled",
+    "fullName": "Sneha Fernandes",
+    "email": "sneha.fernandes900002@example.com",
+    "phone": "+919000479631",
+    "experience": [
+      {
+        "company": "Ironleaf Infotech",
+        "title": "HR Recruiter",
+        "start": "2023-01",
+        "end": null
+      }
+    ]
+  },
+  "scan04": {
+    "layout": "messy",
+    "fullName": "Sahil Sethi",
+    "email": "sahil.sethi900003@example.com",
+    "phone": "+919000248874",
+    "experience": []
+  },
+  "scan05": {
+    "layout": "hindi",
+    "fullName": "Tarun Sethi",
+    "email": "tarun.sethi900004@example.com",
+    "phone": "+919000874302",
+    "experience": [
+      {
+        "company": "Lantern Media Pvt Ltd",
+        "title": "Marketing Executive",
+        "start": "2024-09",
+        "end": null
+      },
+      {
+        "company": "Copperfield Retail Ltd",
+        "title": "Content Writer",
+        "start": "2022-03",
+        "end": "2024-05"
+      }
+    ]
+  },
+  "scan06": {
+    "layout": "hindi",
+    "fullName": "Bhavna Nambiar",
+    "email": "bhavna.nambiar900005@example.com",
+    "phone": "+919000340262",
+    "experience": [
+      {
+        "company": "Pinecrest Software",
+        "title": "Frontend Developer",
+        "start": "2023-07",
+        "end": "2026-09"
+      }
+    ]
+  },
+  "scan07": {
+    "layout": "compact",
+    "fullName": "Nikhil Khanna",
+    "email": "nikhil.khanna900006@example.test",
+    "phone": "+919000488358",
+    "experience": [
+      {
+        "company": "Pinecrest Software",
+        "title": "Account Manager",
+        "start": "2025-11",
+        "end": "2026-09"
+      },
+      {
+        "company": "Sundial Studios",
+        "title": "Account Manager",
+        "start": "2023-07",
+        "end": "2025-07"
+      },
+      {
+        "company": "Vertex Meadow Events",
+        "title": "Data Analyst",
+        "start": "2022-06",
+        "end": "2023-05"
+      }
+    ]
+  },
+  "scan08": {
+    "layout": "noisy",
+    "fullName": "Rohit Wagh",
+    "email": "rohit.wagh900007@example.test",
+    "phone": "+919000309769",
+    "experience": [
+      {
+        "company": "Pinecrest Software",
+        "title": "Content Writer",
+        "start": "2023-01",
+        "end": null
+      },
+      {
+        "company": "Alder Grove Agency",
+        "title": "Product Designer",
+        "start": "2019-02",
+        "end": "2022-11"
+      }
+    ]
+  },
+  "scan09": {
+    "layout": "classic",
+    "fullName": "Vidya Gill",
+    "email": "vidya.gill900008@example.test",
+    "phone": "+919000454924",
+    "experience": [
+      {
+        "company": "Alder Grove Agency",
+        "title": "Account Manager",
+        "start": "2022-12",
+        "end": "2026-09"
+      },
+      {
+        "company": "Zenith Brook Technologies",
+        "title": "Senior Software Engineer",
+        "start": "2020-03",
+        "end": "2022-10"
+      }
+    ]
+  },
+  "scan10": {
+    "layout": "pipe",
+    "fullName": "Varun Fernandes",
+    "email": "varun.fernandes900009@example.com",
+    "phone": "+919000673518",
+    "experience": [
+      {
+        "company": "Bluepeak Events",
+        "title": "Project Coordinator",
+        "start": "2022-12",
+        "end": null
+      }
+    ]
+  },
+  "scan11": {
+    "layout": "fresher",
+    "fullName": "Eshan Lamba",
+    "email": "eshan.lamba900010@example.com",
+    "phone": "+919000503086",
+    "experience": []
+  },
+  "scan12": {
+    "layout": "labelled",
+    "fullName": "Nandini Dutta",
+    "email": "nandini.dutta900011@example.com",
+    "phone": "+919000570491",
+    "experience": [
+      {
+        "company": "Quartzline Technologies",
+        "title": "Account Manager",
+        "start": "2024-10",
+        "end": "2026-09"
+      },
+      {
+        "company": "Cobaltway Systems",
+        "title": "Senior Software Engineer",
+        "start": "2020-11",
+        "end": "2024-09"
+      },
+      {
+        "company": "Bluepeak Events",
+        "title": "Sales Manager",
+        "start": "2016-11",
+        "end": "2020-08"
+      }
+    ]
+  }
+}

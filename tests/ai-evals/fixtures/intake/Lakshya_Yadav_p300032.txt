@@ -1,0 +1,22 @@
+RESUME
+Name: Lakshya Yadav
+Email: lakshya.yadav300032@example.com
+Mobile: 09000489758
+Location: Noida, India
+LinkedIn: linkedin.com/in/lakshya-yadav-300032
+
+Education
+MBA, Sample University (2026)
+
+Skills
+Sales, Figma, SQL, PostgreSQL, Recruiting, Node.js, Excel, React
+
+Certifications
+• PMP Foundations (sample)
+• AWS Cloud Practitioner
+
+Languages
+English, Bengali
+
+Personal details
+Notice period: 15 days

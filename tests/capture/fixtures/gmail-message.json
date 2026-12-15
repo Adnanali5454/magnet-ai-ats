@@ -1,0 +1,19 @@
+{
+  "id": "gm-1",
+  "threadId": "th-1",
+  "internalDate": "1792468800000",
+  "payload": {
+    "mimeType": "multipart/mixed",
+    "headers": [
+      { "name": "From", "value": "Neel Sharma <neel.sharma@example.test>" },
+      { "name": "To", "value": "jobs+job-0001@careers.example.test" },
+      { "name": "Subject", "value": "Backend role" },
+      { "name": "Message-ID", "value": "<gm-1@mail.example.test>" },
+      { "name": "Authentication-Results", "value": "mx.google.com; spf=pass; dkim=pass; dmarc=pass" }
+    ],
+    "parts": [
+      { "mimeType": "text/plain", "filename": "", "body": { "size": 40, "data": "SGkgdGhlcmUsIG15IENWIGlzIGF0dGFjaGVkLg" } },
+      { "mimeType": "text/plain", "filename": "Neel_Sharma_Resume.txt", "headers": [], "body": { "attachmentId": "gatt-1", "size": 2048 } }
+    ]
+  }
+}

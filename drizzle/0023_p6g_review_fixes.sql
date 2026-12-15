@@ -1,0 +1,1 @@
+ALTER TABLE "campus_students" ADD COLUMN "display_name" text;

@@ -1,0 +1,6 @@
+# Heavy models, installed when the image is built with --build-arg HEAVY=1 (CPU torch, aarch64 and amd64 wheels exist for all of them).
+# Models load lazily on first use. Top-level pins only; the full resolved set is frozen in constraints-heavy.txt after a verified build.
+--extra-index-url https://download.pytorch.org/whl/cpu
+docling==2.140.0
+llm-guard==0.3.16
+unstructured[pptx,xlsx]

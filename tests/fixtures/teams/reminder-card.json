@@ -1,0 +1,73 @@
+{
+  "type": "message",
+  "attachments": [
+    {
+      "contentType": "application/vnd.microsoft.card.adaptive",
+      "contentUrl": null,
+      "content": {
+        "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+        "type": "AdaptiveCard",
+        "version": "1.4",
+        "body": [
+          {
+            "type": "TextBlock",
+            "size": "Medium",
+            "weight": "Bolder",
+            "wrap": true,
+            "text": "Reminder: offer OFR-0007 is waiting for HR approval"
+          },
+          {
+            "type": "FactSet",
+            "facts": [
+              {
+                "title": "Candidate",
+                "value": "Priya Example"
+              },
+              {
+                "title": "Role",
+                "value": "Software Engineer"
+              },
+              {
+                "title": "Job",
+                "value": "Backend Engineer"
+              },
+              {
+                "title": "Joining date",
+                "value": "2026-12-01"
+              },
+              {
+                "title": "Asked by",
+                "value": "Rohan Recruiter"
+              }
+            ]
+          },
+          {
+            "type": "TextBlock",
+            "wrap": true,
+            "isSubtle": true,
+            "text": "Pay details are not shown here. Open the offer after you sign in to Magnet."
+          }
+        ],
+        "actions": [
+          {
+            "type": "Action.OpenUrl",
+            "title": "Approve",
+            "url": "https://magnet.example.test/d/APPROVE_TOKEN",
+            "style": "positive"
+          },
+          {
+            "type": "Action.OpenUrl",
+            "title": "Reject",
+            "url": "https://magnet.example.test/d/REJECT_TOKEN",
+            "style": "destructive"
+          },
+          {
+            "type": "Action.OpenUrl",
+            "title": "Open the offer",
+            "url": "https://magnet.example.test/offers/OFFER_ID"
+          }
+        ]
+      }
+    }
+  ]
+}

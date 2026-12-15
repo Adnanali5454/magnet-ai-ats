@@ -1,0 +1,127 @@
+# Magnet production stack: web, worker, Postgres with pgvector, ClamAV, magnet-ml. Own project name, network and volumes, so it can share a
+# host with other Compose projects. Every container has memory and CPU limits. Ports bind to 127.0.0.1 only (the reverse proxy fronts them;
+# Docker bypasses host firewalls, so never publish on 0.0.0.0).
+#   cp .env.example .env     fill in the secrets (docs/DEPLOYMENT.md section 2)
+#   docker compose -f docker-compose.prod.yml up --build -d
+# Host ports can be moved with WEB_PORT (default 4100) for local smoke tests. DB_PASSWORD must be URL safe (hex): openssl rand -hex 24.
+name: magnet
+
+x-app-env: &app-env
+  DATABASE_URL: postgres://magnet:${DB_PASSWORD:?set DB_PASSWORD in .env}@db:5432/magnet
+  MAGNET_ML_URL: http://ml:8000
+  CLAMAV_HOST: clamav
+  CLAMAV_PORT: "3310"
+  NODE_ENV: production
+  MAGNET_STORAGE_DIR: /data/files # original files (resumes) when MAGNET_STORAGE=local; web and worker share this volume
+
+x-hardening: &hardening
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  init: true
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "5" }
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    <<: *hardening
+    cap_drop: []
+    environment:
+      POSTGRES_USER: magnet
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB: magnet
+    volumes: [magnet_pgdata:/var/lib/postgresql/data]
+    networks: [magnet]
+    mem_limit: 3g
+    cpus: 1.5
+    shm_size: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U magnet -d magnet"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: .
+    image: magnet-web:${APP_VERSION:-local}
+    <<: *hardening
+    command: ["web"]
+    env_file: .env
+    environment:
+      <<: *app-env
+      RUN_SETUP_ON_START: "1"
+      PORT: "4100"
+    ports: ["127.0.0.1:${WEB_PORT:-4100}:4100"]
+    volumes: [magnet_files:/data/files]
+    networks: [magnet]
+    mem_limit: 1536m
+    cpus: 1.5
+    depends_on:
+      db: { condition: service_healthy }
+      ml: { condition: service_started }
+
+  worker:
+    # Same image as web (built once by the web service); never pulled from a registry.
+    image: magnet-web:${APP_VERSION:-local}
+    pull_policy: never
+    <<: *hardening
+    command: ["worker"]
+    env_file: .env
+    environment:
+      <<: *app-env
+    volumes: [magnet_files:/data/files]
+    networks: [magnet]
+    mem_limit: 1536m
+    cpus: 1.5
+    tmpfs: ["/tmp"]
+    healthcheck:
+      test: ["CMD-SHELL", 'test -n "$$(find /tmp/worker.heartbeat -mmin -1 2>/dev/null)"']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    depends_on:
+      web: { condition: service_healthy }
+
+  clamav:
+    image: clamav/clamav:1.4
+    platform: linux/amd64 # published for amd64 only (runs emulated on Apple Silicon)
+    init: true
+    restart: unless-stopped
+    volumes: [magnet_clamav:/var/lib/clamav]
+    networks: [magnet]
+    mem_limit: 3g
+    cpus: 1
+    healthcheck:
+      test: ["CMD-SHELL", "clamdcheck.sh"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
+
+  ml:
+    build:
+      context: ./ml
+      args:
+        ML_PROFILE: ${ML_PROFILE:-light} # light (default, 512 MB is enough) or heavy (Docling and LLM Guard; raise mem_limit to 6g or more, docs/DEPLOYMENT.md)
+    image: magnet-ml:${APP_VERSION:-local}
+    <<: *hardening
+    networks: [magnet]
+    mem_limit: 512m
+    cpus: 0.5
+    tmpfs: ["/tmp"]
+    read_only: true
+
+networks:
+  magnet:
+    name: magnet_net
+
+volumes:
+  magnet_files:
+    name: magnet_prod_files
+  magnet_pgdata:
+    name: magnet_prod_pgdata
+  magnet_clamav:
+    name: magnet_prod_clamav

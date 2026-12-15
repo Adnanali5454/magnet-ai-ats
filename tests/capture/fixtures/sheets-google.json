@@ -1,0 +1,10 @@
+{
+  "range": "Sheet1!A1:F4",
+  "majorDimension": "ROWS",
+  "values": [
+    ["Name", "Email", "Mobile", "City", "Current Company", "Experience"],
+    ["Sana Kapoor", "sana.kapoor@example.test", "+91 98765 00021", "Mumbai", "Acme Events", "3"],
+    ["Rahul Bose", "rahul.bose@example.test", "", "Delhi", "Globex", "6"],
+    ["No Contact Person", "", "", "Goa", "", ""]
+  ]
+}

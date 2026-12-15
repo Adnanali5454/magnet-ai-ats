@@ -1,0 +1,16 @@
+{
+  "id": "AAMk-apply-1",
+  "internetMessageId": "<apply-1@mail.example.test>",
+  "conversationId": "conv-apply-1",
+  "receivedDateTime": "2026-10-20T04:00:00Z",
+  "subject": "Application for Backend Engineer",
+  "from": { "emailAddress": { "name": "Ishita Verma", "address": "ishita.verma@example.test" } },
+  "toRecipients": [{ "emailAddress": { "name": "Jobs", "address": "jobs+job-0001-linkedin@careers.example.test" } }],
+  "ccRecipients": [],
+  "body": { "contentType": "text", "content": "Hello,\nPlease find my CV attached. I have 5 years of backend experience.\n\nThanks,\nIsha\n-- \nIshita Verma\n> quoted old text" },
+  "hasAttachments": true,
+  "internetMessageHeaders": [
+    { "name": "Authentication-Results", "value": "spf=pass; dkim=pass; dmarc=pass" },
+    { "name": "Content-Type", "value": "multipart/mixed" }
+  ]
+}

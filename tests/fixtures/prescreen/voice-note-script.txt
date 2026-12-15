@@ -1,0 +1,1 @@
+Candidate: I built a TypeScript and Node service for event ticketing, and I tuned the Postgres queries so pages load faster.

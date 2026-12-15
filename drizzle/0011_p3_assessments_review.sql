@@ -1,0 +1,4 @@
+ALTER TABLE "assessments" ADD COLUMN "starts_per_ip_per_hour" integer;--> statement-breakpoint
+-- keep the newest live invite per person and test; older duplicates are revoked so the unique index can be built
+UPDATE "assessment_invites" i SET "status" = 'revoked' WHERE i."status" in ('sent','started','completed') AND EXISTS (SELECT 1 FROM "assessment_invites" j WHERE j."assessment_id" = i."assessment_id" AND j."application_id" = i."application_id" AND j."status" in ('sent','started','completed') AND (j."created_at", j."id") > (i."created_at", i."id"));--> statement-breakpoint
+CREATE UNIQUE INDEX "assessment_invites_live_uq" ON "assessment_invites" USING btree ("assessment_id","application_id") WHERE "assessment_invites"."status" in ('sent','started','completed');
