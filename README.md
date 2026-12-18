@@ -34,6 +34,7 @@ in one self-hosted TypeScript app. Every AI score shows its criteria, its eviden
 - [Deployment](#deployment)
 - [Project layout](#project-layout)
 - [Documentation map](#documentation-map)
+- [Known limits](#known-limits)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [License and credit](#license-and-credit)
@@ -307,6 +308,19 @@ docs/              feature guides and the MCP tool reference
 | [DEPLOYMENT](docs/DEPLOYMENT.md) · [THIRD_PARTY](docs/THIRD_PARTY.md) · [CHANGELOG](docs/CHANGELOG.md) | Operations, licences, history |
 
 ---
+
+## Known limits
+
+Being upfront saves you time:
+
+- **Runs on a mock AI by default.** Without an `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`, scores and drafts come from the built-in mock provider. Add a key for real AI results.
+- **Needs PostgreSQL 16 with pgvector.** The included `docker compose up -d` sets this up for you.
+- **Development sign-in is dev only.** Production needs real sign-in (for example Microsoft Entra); the server refuses to start in production with dev login on.
+- **Many integrations need your own accounts and keys** (WhatsApp, SMS, e-signature, background checks, Judge0, LiveKit). They are configured under Settings > Integrations.
+- **People stay in charge.** By design, nothing is rejected, offered or hired without a human click.
+- **Check local hiring and privacy law.** Candidate data, recording consent and automated screening rules differ by country.
+
+Found a gap? [Open an issue](https://github.com/Adnanali5454/magnet-ai-ats/issues).
 
 ## Roadmap
 
