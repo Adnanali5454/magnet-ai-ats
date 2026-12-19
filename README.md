@@ -20,8 +20,59 @@ in one self-hosted TypeScript app. Every AI score shows its criteria, its eviden
 
 ---
 
+## See it in action
+
+<p align="center">
+  <img src="docs/assets/hero.png" alt="Magnet ATS hero" width="100%">
+</p>
+
+### Demo video
+
+<p align="center">
+  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.gif" alt="Magnet ATS demo: home, jobs, pipeline, candidates, a candidate profile, Ask Magnet, AI usage and the careers site" width="88%"></a>
+  <br><sub>Screen recording (46 s). Click for the full-quality MP4. Signs in with the development sign-in and tours the home page, jobs, pipeline, candidates, a candidate profile, Ask Magnet, AI usage and the public careers site.</sub>
+</p>
+
+### Animated walkthrough
+
+<p align="center">
+  <a href="docs/assets/walkthrough.mp4"><img src="docs/assets/walkthrough.gif" alt="Magnet ATS animated walkthrough" width="88%"></a>
+  <br><sub>Feature walkthrough. Click for the MP4.</sub>
+</p>
+
+### Screenshots
+
+<table>
+<tr><td width="50%"><a href="docs/assets/01-home.png"><img src="docs/assets/01-home.png" alt="Home"></a><br><b>Home</b><br><sub>What needs you today: applications to review, approvals, interviews.</sub></td><td width="50%"><a href="docs/assets/02-jobs.png"><img src="docs/assets/02-jobs.png" alt="Jobs"></a><br><b>Jobs</b><br><sub>Open roles with pipeline counts, owners and targets.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/03-pipeline.png"><img src="docs/assets/03-pipeline.png" alt="Pipeline"></a><br><b>Pipeline</b><br><sub>Pick a job and move candidates stage by stage.</sub></td><td width="50%"><a href="docs/assets/04-candidates.png"><img src="docs/assets/04-candidates.png" alt="Candidates"></a><br><b>Candidates</b><br><sub>Everyone who ever applied, in one searchable place.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/05-candidate.png"><img src="docs/assets/05-candidate.png" alt="Candidate profile"></a><br><b>Candidate profile</b><br><sub>Résumé, AI match with evidence, timeline and next actions.</sub></td><td width="50%"><a href="docs/assets/06-ask.png"><img src="docs/assets/06-ask.png" alt="Ask Magnet"></a><br><b>Ask Magnet</b><br><sub>Ask about jobs, candidates and numbers in plain words.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/07-analytics.png"><img src="docs/assets/07-analytics.png" alt="AI usage and cost"></a><br><b>AI usage and cost</b><br><sub>Every AI call logged with tokens, cost and a monthly budget.</sub></td><td width="50%"><a href="docs/assets/08-search.png"><img src="docs/assets/08-search.png" alt="Talent search"></a><br><b>Talent search</b><br><sub>Find anyone by meaning, not just keywords.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/09-careers.png"><img src="docs/assets/09-careers.png" alt="Careers site"></a><br><b>Careers site</b><br><sub>A public careers page and job feed for your open roles.</sub></td><td></td></tr>
+</table>
+
+### How it works
+
+Applications arrive from any channel, AI reads and scores them against a rubric with quoted evidence, and a person decides every consequential step; each AI call is logged with its cost.
+
+```mermaid
+flowchart LR
+  A[Intake<br/>careers site, mailbox, forms, bulk upload] --> B[Parse + dedupe]
+  B --> C[AI screening<br/>rubric, evidence, model + time]
+  C --> D[Ranked shortlist]
+  D --> E{Human decision}
+  E -- advance --> F[Interviews + scorecards]
+  E -- reject --> G[Respectful close-out]
+  F --> H[Offer approval]
+  H --> I[Hire]
+  C -. every call .-> J[(AI usage + cost log)]
+  D -. blind mode + fairness report .-> K[Bias controls]
+```
+
+<sub>All media above was captured from a local run against seeded dummy data (fake names, `example.com` addresses). No AI key is set, so Magnet runs on its built-in mock provider (the AI scores and costs shown are seeded demo data). Sign-in uses the local-only development login.</sub>
+
 ## Table of contents
 
+- [See it in action](#see-it-in-action)
 - [Why Magnet](#why-magnet)
 - [Feature tour](#feature-tour)
 - [Architecture](#architecture)
