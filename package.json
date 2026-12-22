@@ -91,8 +91,14 @@
     "prettier": "^3.7.3",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
-    "vite": "^7.3.1",
+    "vite": "^7.3.8",
     "vitest": "^5.0.3"
   },
-  "author": "Syed Ali Adnan"
+  "author": "Syed Ali Adnan",
+  "overrides": {
+    "happy-dom": "^21.0.4",
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.12"
+    }
+  }
 }

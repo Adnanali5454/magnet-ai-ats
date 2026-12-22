@@ -188,8 +188,8 @@ export function TranscriptViewer({
           )}
           {v.status === "none" && (
             <p className="text-sm text-muted-foreground">
-              Transcripts of Meet, Teams and LMS live room interviews arrive by themselves after
-              the interview, when the candidate agreed to recording.
+              Transcripts of Meet, Teams and LMS live room interviews arrive by themselves after the
+              interview, when the candidate agreed to recording.
             </p>
           )}
           {canManage && (

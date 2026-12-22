@@ -9,9 +9,10 @@ export async function providerFetch(
   init: RequestInit,
   what: string,
   signal?: AbortSignal,
+  timeoutMs = PROVIDER_TIMEOUT_MS,
 ): Promise<unknown> {
   const f = fetchFn ?? globalThis.fetch;
-  const timeout = AbortSignal.timeout(PROVIDER_TIMEOUT_MS);
+  const timeout = AbortSignal.timeout(timeoutMs);
   let res: Response;
   try {
     res = await f(url, { ...init, signal: signal ? AbortSignal.any([signal, timeout]) : timeout });

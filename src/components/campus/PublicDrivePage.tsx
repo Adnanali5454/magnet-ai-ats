@@ -217,8 +217,8 @@ export function PublicDrivePage({ slug }: { slug: string }) {
                     onChange={(e) => setF({ ...f, consent: e.target.checked })}
                   />
                   <span>
-                    I agree that our company may use these details to consider my application for this
-                    drive and contact me about it.
+                    I agree that our company may use these details to consider my application for
+                    this drive and contact me about it.
                   </span>
                 </label>
                 <label className="flex items-start gap-2 text-sm">

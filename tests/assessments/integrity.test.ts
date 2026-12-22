@@ -290,7 +290,7 @@ describe("camera pictures", () => {
     ).toBe(1);
     await expect(snapshotImage(P.viewer, rows[0].id)).rejects.toThrow();
     await expect(snapshotImage(P.interviewer, rows[0].id)).rejects.toThrow();
-    await t.sql`update integrity_snapshots set expires_at = ${new Date(Date.now() - 1000).toISOString()}::timestamptz where id = ${rows[0].id}`;
-    expect((await purgeSnapshots(t.db)).deleted).toBe(1);
+    await t.sql`update integrity_snapshots set expires_at = ${new Date(NOW.getTime() - 1000).toISOString()}::timestamptz where id = ${rows[0].id}`;
+    expect((await purgeSnapshots(t.db, NOW)).deleted).toBe(1);
   });
 });

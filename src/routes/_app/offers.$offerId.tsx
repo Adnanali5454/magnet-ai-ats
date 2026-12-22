@@ -318,9 +318,7 @@ function OfferPage() {
                 size="sm"
                 variant="ghost"
                 disabled={act.isPending}
-                onClick={() =>
-                  act.mutate({ path: "refresh", body: {}, ok: "Checked with HRIS" })
-                }
+                onClick={() => act.mutate({ path: "refresh", body: {}, ok: "Checked with HRIS" })}
               >
                 Check HRIS now
               </Button>
@@ -455,8 +453,8 @@ function OfferPage() {
           <DialogContent>
             <DialogTitle>Start onboarding in HRIS</DialogTitle>
             <DialogDescription>
-              HRIS sends the joining form and HR approves the new employee. Doing this twice
-              never makes a second record.
+              HRIS sends the joining form and HR approves the new employee. Doing this twice never
+              makes a second record.
             </DialogDescription>
             <label className="mt-3 flex items-center gap-2 text-sm">
               <input type="checkbox" checked={hire} onChange={(e) => setHire(e.target.checked)} />{" "}

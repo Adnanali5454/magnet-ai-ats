@@ -3,9 +3,17 @@ import { eq } from "drizzle-orm";
 import { setupTestDb } from "../helpers/setup-test-db";
 import { aiCalls } from "../../src/server/db/schema";
 import { runTask, embedTexts, transcribeAudio } from "../../src/server/ai/gateway";
-import { saveAiConfig, defaultConfig, setProviderOverride } from "../../src/server/ai/config";
+import {
+  DEFAULT_MODELS,
+  defaultConfig,
+  getAiConfig,
+  saveAiConfig,
+  setProviderOverride,
+} from "../../src/server/ai/config";
 import { OpenAiProvider } from "../../src/server/ai/providers/openai";
 import { AnthropicProvider } from "../../src/server/ai/providers/anthropic";
+import { acceptsTemperature, alwaysThinks } from "../../src/server/ai/providers/anthropic-models";
+import { priceKnown } from "../../src/server/ai/costs";
 import { MockProvider } from "../../src/server/ai/providers/mock";
 import { BudgetExceeded } from "../../src/server/ai/errors";
 import { setBudgetAlertHook } from "../../src/server/ai/budget";
@@ -181,6 +189,100 @@ describe("Anthropic adapter", () => {
     expect(body.tool_choice.type).toBe("tool");
     expect(f.mock.calls[0][1].headers["x-api-key"]).toBe("k");
     expect(typeof body.system).toBe("string");
+  });
+});
+
+describe("Anthropic adapter on Claude 5 and later", () => {
+  const reply = (over: Record<string, unknown> = {}) =>
+    vi.fn().mockImplementation(
+      async () =>
+        new Response(
+          JSON.stringify({
+            model: "claude-sonnet-5-6",
+            stop_reason: "end_turn",
+            content: [
+              { type: "thinking", thinking: "" },
+              { type: "text", text: summaryJson },
+            ],
+            usage: { input_tokens: 10, output_tokens: 5 },
+            ...over,
+          }),
+        ),
+    );
+  const ask = (f: ReturnType<typeof reply>, model = "claude-sonnet-5-6") =>
+    new AnthropicProvider("k", f as unknown as typeof fetch).complete({
+      task: "summarise",
+      model,
+      messages: [{ role: "user", content: "abc" }],
+      maxTokens: 800,
+      jsonSchema: {
+        name: "score",
+        schema: {
+          type: "object",
+          properties: { minimum: { type: "integer", minimum: 0, maximum: 10 } },
+          required: ["minimum"],
+        },
+      },
+    });
+
+  it("sends the schema as a structured output, without a forced tool or a temperature", async () => {
+    const f = reply();
+    expect((await ask(f)).text).toBe(summaryJson);
+    const body = JSON.parse(f.mock.calls[0][1].body);
+    expect(body).not.toHaveProperty("temperature");
+    expect(body).not.toHaveProperty("tool_choice");
+    expect(body.max_tokens).toBeGreaterThan(800);
+    expect(body.output_config.format).toEqual({
+      type: "json_schema",
+      schema: {
+        type: "object",
+        properties: {
+          minimum: { type: "integer", description: "(minimum: 0, maximum: 10)" },
+        },
+        required: ["minimum"],
+        additionalProperties: false,
+      },
+    });
+  });
+
+  it("keeps the forced tool and the temperature for older models", async () => {
+    const f = reply();
+    await ask(f, "claude-haiku-4-5-20251001");
+    const body = JSON.parse(f.mock.calls[0][1].body);
+    expect(body.temperature).toBe(0.2);
+    expect(body.tool_choice.type).toBe("tool");
+    expect(body.max_tokens).toBe(800);
+  });
+
+  it("drops only the temperature on Claude 4.7 and 4.8", () => {
+    expect(acceptsTemperature("claude-opus-4-8")).toBe(false);
+    expect(alwaysThinks("claude-opus-4-8")).toBe(false);
+    expect(acceptsTemperature("claude-opus-4-20250514")).toBe(true);
+    expect(alwaysThinks("claude-opus-5")).toBe(true);
+  });
+
+  it("does not read an answer that was declined or never matched the schema", async () => {
+    await expect(ask(reply({ stop_reason: "refusal" }))).rejects.toMatchObject({
+      code: "bad_request",
+    });
+    await expect(ask(reply({ stop_reason: "schema_enforcement_failed" }))).rejects.toMatchObject({
+      retryable: true,
+    });
+  });
+
+  it("swaps a retired model saved in the settings for its replacement", async () => {
+    const saved = defaultConfig();
+    saved.provider = "anthropic";
+    saved.models = { ...DEFAULT_MODELS.anthropic, score_match: "claude-sonnet-4-5" };
+    await saveAiConfig(t.db, ctx().workspaceId, saved);
+    expect((await getAiConfig(t.db, ctx().workspaceId)).models.score_match).toBe(
+      "claude-sonnet-5-6",
+    );
+  });
+
+  it("has a price for every default model", () => {
+    for (const models of Object.values(DEFAULT_MODELS))
+      for (const model of Object.values(models)) expect(priceKnown(model), model).toBe(true);
   });
 });
 

@@ -451,9 +451,7 @@ export function resumeLines(p: Persona, layout: Layout, seed = 1): Line[] {
   heading("Languages", "भाषाएँ");
   add(
     layout === "hindi"
-      ? p.languages
-          .map((l) => (l === "English" ? "अंग्रेज़ी" : l === "Hindi" ? "हिंदी" : l))
-          .join(", ")
+      ? p.languages.map((l) => (l === "English" ? "अंग्रेज़ी" : l === "Hindi" ? "हिंदी" : l)).join(", ")
       : p.languages.join(", "),
   );
   const extra: string[] = [];

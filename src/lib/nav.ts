@@ -219,8 +219,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     icon: FileSignature,
     phase: "now",
     goKey: "o",
-    summary:
-      "Build an offer, get HR approval, send it to sign and hand the new joiner to HRIS.",
+    summary: "Build an offer, get HR approval, send it to sign and hand the new joiner to HRIS.",
     bullets: [],
   },
   {

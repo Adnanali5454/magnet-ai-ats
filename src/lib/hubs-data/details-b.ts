@@ -235,11 +235,7 @@ export const DETAILS: Record<string, FeatureDetail> = {
       "A hand off status on the offer (pending, created, approved or failed)",
       "A Hired mark on the application, if you ticked it",
     ],
-    reads: [
-      "The signed offer and joining date",
-      "Accepted joining documents",
-      "Status from HRIS",
-    ],
+    reads: ["The signed offer and joining date", "Accepted joining documents", "Status from HRIS"],
   },
 
   verification: {

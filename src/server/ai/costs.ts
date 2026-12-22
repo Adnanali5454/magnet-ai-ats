@@ -14,7 +14,9 @@ export const PRICES: Record<string, Price> = {
   "gpt-4.1-mini": { inputPerM: 0.4, outputPerM: 1.6 },
   "text-embedding-3-small": { inputPerM: 0.02, outputPerM: 0 },
   "text-embedding-3-large": { inputPerM: 0.13, outputPerM: 0 },
-  "claude-sonnet-4-5": { inputPerM: 3, outputPerM: 15 },
+  "claude-opus-5-6": { inputPerM: 4, outputPerM: 20 },
+  "claude-sonnet-5-6": { inputPerM: 2, outputPerM: 10 },
+  "claude-sonnet-4-6": { inputPerM: 3, outputPerM: 15 },
   "claude-haiku-4-5": { inputPerM: 1, outputPerM: 5 },
   mock: { inputPerM: 0, outputPerM: 0 },
 };

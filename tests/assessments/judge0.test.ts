@@ -227,12 +227,10 @@ describe("candidate runs and grading", () => {
     await expect(
       runCode(t.db, token, codeQ, { language: "python", source: "   " }, NOW),
     ).rejects.toMatchObject({ code: "empty" });
-    // the run counter reads the database clock, so use the real time here
-    const real = new Date();
     for (let i = 0; i < 8; i++)
-      await runCode(t.db, token, codeQ, { language: "python", source: SRC.ok }, real);
+      await runCode(t.db, token, codeQ, { language: "python", source: SRC.ok }, NOW);
     await expect(
-      runCode(t.db, token, codeQ, { language: "python", source: SRC.ok }, real),
+      runCode(t.db, token, codeQ, { language: "python", source: SRC.ok }, NOW),
     ).rejects.toMatchObject({ status: 429 });
     expect((await t.db.select().from(codeRuns)).length).toBeGreaterThanOrEqual(8);
   });

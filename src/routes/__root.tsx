@@ -30,8 +30,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { title: "Magnet" },
         {
           name: "description",
-          content:
-            "Magnet: the company's AI-first applicant tracking system. Talent sticks.",
+          content: "Magnet: the company's AI-first applicant tracking system. Talent sticks.",
         },
         { name: "theme-color", content: "#001f31" },
       ],

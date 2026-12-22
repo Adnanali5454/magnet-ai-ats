@@ -28,8 +28,8 @@ import { validateGraph } from "../../src/server/automations/graph";
 
 const t = setupTestDb("automations");
 let w: Awaited<ReturnType<typeof world>>;
-const messenger = useMessengerOnce();
-function useMessengerOnce() {
+const messenger = messengerSlot();
+function messengerSlot() {
   return { m: null as ReturnType<typeof useMessenger> | null };
 }
 beforeAll(async () => {

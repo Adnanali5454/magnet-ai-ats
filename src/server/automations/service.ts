@@ -740,11 +740,13 @@ export async function runNow(
   }
   const check = validateGraph(graph);
   if (!check.ok) throw E.invalid("The workflow has problems", check);
-  let { applicationId, candidateId } = subjectOf({
+  const subject = subjectOf({
     application_id: input.applicationId,
     candidate_id: input.candidateId,
     ...(input.payload ?? {}),
   });
+  const { applicationId } = subject;
+  let { candidateId } = subject;
   if (applicationId && !candidateId) {
     const [a] = await actor.db
       .select({ c: applications.candidateId })

@@ -35,7 +35,7 @@ export interface CompletionRequest {
   task: AiTask;
   model: string;
   messages: ChatMessage[];
-  /** When set the provider must return JSON matching this schema (OpenAI structured outputs, Anthropic forced tool). */
+  /** When set the provider must return JSON matching this schema (OpenAI structured outputs, Anthropic structured outputs or a forced tool). */
   jsonSchema?: { name: string; schema: Record<string, unknown> };
   maxTokens?: number;
   temperature?: number;
