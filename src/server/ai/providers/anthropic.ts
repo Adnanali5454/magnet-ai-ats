@@ -1,4 +1,4 @@
-/** Anthropic Messages API over plain fetch. Structured output uses a forced tool call whose input schema is the JSON schema. */
+/** Anthropic Messages API over plain fetch. Structured output uses `output_config.format` on Claude 5 and later, a forced tool call before. */
 import { AiError } from "../errors";
 import type {
   AiProvider,
@@ -7,12 +7,17 @@ import type {
   EmbedResult,
   TranscribeResult,
 } from "../types";
+import { acceptsTemperature, alwaysThinks, structuredOutputSchema } from "./anthropic-models";
 import { providerFetch } from "./http";
 
 const URL = "https://api.anthropic.com/v1/messages";
+/** Thinking counts toward max_tokens, so models that always think get this much on top of the answer's own limit. */
+const THINKING_TOKENS = 8000;
+const THINKING_TIMEOUT_MS = 180_000;
 
 interface MessagesResponse {
   model?: string;
+  stop_reason?: string;
   content?: { type: string; text?: string; input?: unknown }[];
   usage?: { input_tokens?: number; output_tokens?: number };
 }
@@ -33,14 +38,21 @@ export class AnthropicProvider implements AiProvider {
     const messages = req.messages
       .filter((m) => m.role !== "system")
       .map((m) => ({ role: m.role, content: m.content }));
+    const thinks = alwaysThinks(req.model);
     const body: Record<string, unknown> = {
       model: req.model,
-      max_tokens: req.maxTokens ?? 2000,
-      temperature: req.temperature ?? 0.2,
+      max_tokens: (req.maxTokens ?? 2000) + (thinks ? THINKING_TOKENS : 0),
+      ...(acceptsTemperature(req.model) ? { temperature: req.temperature ?? 0.2 } : {}),
+      ...(thinks ? { output_config: { effort: "medium" } } : {}),
       messages,
       ...(system ? { system } : {}),
     };
-    if (req.jsonSchema) {
+    if (req.jsonSchema && thinks) {
+      body.output_config = {
+        effort: "medium",
+        format: { type: "json_schema", schema: structuredOutputSchema(req.jsonSchema.schema) },
+      };
+    } else if (req.jsonSchema) {
       body.tools = [
         {
           name: req.jsonSchema.name,
@@ -64,7 +76,12 @@ export class AnthropicProvider implements AiProvider {
       },
       "Anthropic messages",
       req.signal,
+      thinks ? THINKING_TIMEOUT_MS : undefined,
     )) as MessagesResponse;
+    if (json.stop_reason === "refusal")
+      throw new AiError("bad_request", "Anthropic messages: the model declined this request");
+    if (json.stop_reason === "schema_enforcement_failed")
+      throw new AiError("unavailable", "Anthropic messages: the answer did not match the schema");
     const parts = json.content ?? [];
     const tool = parts.find((p) => p.type === "tool_use");
     const text = tool

@@ -278,8 +278,8 @@ export function DetailsTab({
               <Sparkles className="size-4 text-primary-text" /> AI helper
             </h2>
             <p className="text-sm text-muted-foreground">
-              Add a few notes. The helper drafts the post in the the company voice. You read it, edit
-              it and approve it.
+              Add a few notes. The helper drafts the post in the the company voice. You read it,
+              edit it and approve it.
             </p>
             <textarea
               value={notes}

@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { Db } from "../db/client";
 import { getSetting, setSetting } from "../services/settings";
 import { AnthropicProvider } from "./providers/anthropic";
+import { currentModel } from "./providers/anthropic-models";
 import { MockProvider } from "./providers/mock";
 import { OpenAiProvider } from "./providers/openai";
 import { AI_TASKS, type AiProvider, type AiTask } from "./types";
@@ -31,17 +32,17 @@ export const DEFAULT_MODELS: Record<"openai" | "anthropic", Record<AiTask, strin
   },
   anthropic: {
     parse_resume: "claude-haiku-4-5",
-    score_match: "claude-sonnet-4-5",
-    rubric_draft: "claude-sonnet-4-5",
+    score_match: "claude-sonnet-5-6",
+    rubric_draft: "claude-sonnet-5-6",
     summarise: "claude-haiku-4-5",
     write_message: "claude-haiku-4-5",
     jd_write: "claude-haiku-4-5",
     chat: "claude-haiku-4-5",
     embed: "text-embedding-3-small",
     transcribe: "whisper-1",
-    question_draft: "claude-sonnet-4-5",
-    grade_answer: "claude-sonnet-4-5",
-    interview_insights: "claude-sonnet-4-5",
+    question_draft: "claude-sonnet-5-6",
+    grade_answer: "claude-sonnet-5-6",
+    interview_insights: "claude-sonnet-5-6",
     form_draft: "claude-haiku-4-5",
     form_knockouts: "claude-haiku-4-5",
     form_summary: "claude-haiku-4-5",
@@ -80,7 +81,11 @@ export async function getAiConfig(db: Db, workspaceId: string): Promise<AiConfig
     const provider = p.provider === "anthropic" ? "anthropic" : "openai";
     return {
       provider,
-      models: { ...DEFAULT_MODELS[provider], ...(p.models ?? {}) },
+      models: Object.fromEntries(
+        Object.entries({ ...DEFAULT_MODELS[provider], ...(p.models ?? {}) }).map(
+          ([task, model]) => [task, currentModel(model)],
+        ),
+      ) as AiConfig["models"],
       budgetUsdMonth: typeof p.budgetUsdMonth === "number" ? p.budgetUsdMonth : base.budgetUsdMonth,
     };
   } catch {

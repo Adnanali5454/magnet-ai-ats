@@ -24,8 +24,8 @@ function NoAccess() {
             <>
               <h1 className="mt-3 text-2xl">We could not check your access</h1>
               <p className="mt-2 text-sm text-muted-foreground">
-                Magnet could not reach HRIS just now. Please try again in a few minutes. If it
-                keeps happening, tell the Magnet admin.
+                Magnet could not reach HRIS just now. Please try again in a few minutes. If it keeps
+                happening, tell the Magnet admin.
               </p>
             </>
           ) : (

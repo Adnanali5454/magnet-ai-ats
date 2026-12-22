@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/TanStack%20Start-React%2019-ff4154?style=flat-square" alt="TanStack Start" />
   <img src="https://img.shields.io/badge/PostgreSQL-16%20%2B%20pgvector-336791?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL + pgvector" />
   <img src="https://img.shields.io/badge/MCP-322%20tools-7c3aed?style=flat-square" alt="MCP tools" />
-  <img src="https://img.shields.io/badge/tests-1%2C515-22c55e?style=flat-square" alt="Tests" />
+  <img src="https://img.shields.io/badge/tests-1%2C521-22c55e?style=flat-square" alt="Tests" />
 </p>
 
 <h3 align="center">An AI-first applicant tracking system where software ranks, drafts and predicts, and people decide.</h3>
@@ -311,7 +311,7 @@ npm run eval             # AI evals (mock provider by default)
 npm run test:e2e         # Playwright
 ```
 
-The suite has **1,515 tests in 118 files**. Each folder under `tests/` gets its own database, which it drops and migrates again, so runs are isolated and repeatable. Point `TEST_DATABASE_ADMIN_URL` at a local server if you are not using the bundled compose file; the helper refuses non-local hosts.
+The suite has **1,521 tests in 118 files**. Each folder under `tests/` gets its own database, which it drops and migrates again, so runs are isolated and repeatable. Point `TEST_DATABASE_ADMIN_URL` at a local server if you are not using the bundled compose file; the helper refuses non-local hosts.
 
 ---
 

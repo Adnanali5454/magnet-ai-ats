@@ -218,7 +218,10 @@ export async function emit(
     const { dispatchEvent } = await import("../automations/dispatch");
     await dispatchEvent(db, workspaceId, type, data, { eventId });
   } catch (e) {
-    log.warn("workflow dispatch failed", { type, error: e instanceof Error ? e.message : String(e) });
+    log.warn("workflow dispatch failed", {
+      type,
+      error: e instanceof Error ? e.message : String(e),
+    });
   }
   return rows.length;
 }

@@ -10,8 +10,7 @@ import { auditLog, users } from "../../src/server/db/schema";
 const t = setupTestDb("auth_bootstrap");
 
 beforeAll(async () => {
-  for (const k of ["HRIS_URL", "HRIS_BRIDGE_KEY", "HRIS_BRIDGE_SECRET"])
-    delete process.env[k];
+  for (const k of ["HRIS_URL", "HRIS_BRIDGE_KEY", "HRIS_BRIDGE_SECRET"]) delete process.env[k];
   await setAllowedDomains(t.db, t.workspaceId, ["example.test"]);
 });
 afterEach(() => {
@@ -58,12 +57,7 @@ describe("first admin before the HRIS bridge exists", () => {
     clearBridgeCache();
     const r = await completeStaffSignIn(t.db, { email: "late@example.test" });
     expect(r.ok).toBe(false);
-    for (const k of [
-      "HRIS_URL",
-      "HRIS_BRIDGE_KEY",
-      "HRIS_BRIDGE_SECRET",
-      "HRIS_BRIDGE_RETRIES",
-    ])
+    for (const k of ["HRIS_URL", "HRIS_BRIDGE_KEY", "HRIS_BRIDGE_SECRET", "HRIS_BRIDGE_RETRIES"])
       delete process.env[k];
   });
 });

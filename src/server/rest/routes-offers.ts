@@ -237,8 +237,7 @@ r({
   method: "POST",
   path: "/offers/{id}/withdraw",
   operationId: "withdrawOffer",
-  summary:
-    "Withdraw an offer that is not signed yet; the signature request is cancelled in HRIS",
+  summary: "Withdraw an offer that is not signed yet; the signature request is cancelled in HRIS",
   scope: "write",
   body: z.object({ reason: z.string().min(1).max(300), dry_run: z.boolean().default(false) }),
   handler: (a, c) => withdrawOffer(a, c.params.id, c.body.reason, { dryRun: c.body.dry_run }),

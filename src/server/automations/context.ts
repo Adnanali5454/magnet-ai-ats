@@ -17,7 +17,7 @@ export function getPath(ctx: unknown, path: string): unknown {
   return v;
 }
 
-const TOKEN = /\{\{\s*([a-zA-Z0-9_.\-]+)\s*\}\}/g;
+const TOKEN = /\{\{\s*([a-zA-Z0-9_.-]+)\s*\}\}/g;
 
 export function renderString(s: string, ctx: Ctx, missing?: string[]): string {
   return s.replace(TOKEN, (_m, p: string) => {
@@ -33,7 +33,7 @@ export function renderString(s: string, ctx: Ctx, missing?: string[]): string {
 /** A string that is exactly one token keeps the value's type (a number stays a number). */
 export function resolveValue(v: unknown, ctx: Ctx, missing?: string[]): unknown {
   if (typeof v === "string") {
-    const m = /^\{\{\s*([a-zA-Z0-9_.\-]+)\s*\}\}$/.exec(v);
+    const m = /^\{\{\s*([a-zA-Z0-9_.-]+)\s*\}\}$/.exec(v);
     if (m) {
       const x = getPath(ctx, m[1]);
       if (x === undefined) missing?.push(m[1]);

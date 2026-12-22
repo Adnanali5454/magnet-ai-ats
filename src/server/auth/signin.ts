@@ -183,11 +183,7 @@ export async function completeStaffSignIn(db: Db, input: SignInInput): Promise<S
         });
       }
     }
-    await deny(
-      access.found ? "no_mapped_role" : "unknown_or_disabled_in_hris",
-      {},
-      existing?.id,
-    );
+    await deny(access.found ? "no_mapped_role" : "unknown_or_disabled_in_hris", {}, existing?.id);
     return { ok: false, reason: "no_access" };
   }
 
