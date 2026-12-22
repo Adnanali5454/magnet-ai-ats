@@ -216,6 +216,8 @@ flowchart LR
 
 ## Quick start
 
+New to this? Follow the [step-by-step guide](docs/STEP_BY_STEP.md). It starts from an empty computer.
+
 **Requirements:** Node 22, npm, Docker (for PostgreSQL 16 with pgvector 0.8 or newer).
 
 ```bash
